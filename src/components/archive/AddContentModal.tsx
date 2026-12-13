@@ -12,6 +12,7 @@ import styles from './AddContentModal.module.css'
 interface AddContentModalProps {
   opened: boolean
   categories: ArchiveCategory[]
+  initialCategoryId?: number | null
   item?: ArchiveItem | null
   onClose: () => void
   onSaved: (message: string) => void
@@ -24,13 +25,13 @@ function providerIcon(type: string) {
   return <IconWorld size={19} stroke={1.8} />
 }
 
-export function AddContentModal({ opened, categories, item, onClose, onSaved, onOpenExisting }: AddContentModalProps) {
+export function AddContentModal({ opened, categories, initialCategoryId = null, item, onClose, onSaved, onOpenExisting }: AddContentModalProps) {
   const isMobile = useMediaQuery('(max-width: 48em)')
   const urlInput = useRef<HTMLInputElement>(null)
   const [url, setUrl] = useState(item?.url ?? '')
   const [title, setTitle] = useState(item?.title ?? '')
   const [description, setDescription] = useState(item?.description ?? '')
-  const [categoryId, setCategoryId] = useState<string | null>(item?.categoryId ? String(item.categoryId) : null)
+  const [categoryId, setCategoryId] = useState<string | null>(item?.categoryId ? String(item.categoryId) : initialCategoryId ? String(initialCategoryId) : null)
   const [favorite, setFavorite] = useState(item?.favorite ?? false)
   const [titleEditOpen, setTitleEditOpen] = useState(Boolean(item))
   const [metadata, setMetadata] = useState<{ key: string; loading: boolean; data: ContentMetadata }>({ key: '', loading: false, data: {} })
@@ -166,7 +167,7 @@ export function AddContentModal({ opened, categories, item, onClose, onSaved, on
       <Switch label="Thêm vào yêu thích" checked={favorite} onChange={(event) => setFavorite(event.currentTarget.checked)} />
     </>}
 
-    {source && <Select aria-label="Danh mục" placeholder="Chưa phân loại" clearable data={categories.map((category) => ({ value: String(category.id), label: category.name }))} value={categoryId} onChange={setCategoryId} />}
+    {source && <Select aria-label="Bộ sưu tập" placeholder="Chưa phân loại" clearable data={categories.map((category) => ({ value: String(category.id), label: category.name }))} value={categoryId} onChange={setCategoryId} />}
     {error && <Text className={styles.errorText} role="alert">{error}</Text>}
     {duplicateId && <Button variant="subtle" color="forest" leftSection={<IconExternalLink size={17} />} onClick={() => onOpenExisting(duplicateId)}>Mở nội dung đã có</Button>}
     <Button className={styles.saveButton} leftSection={<IconDeviceFloppy size={18} />} disabled={!source} onClick={() => void save()}>{item ? 'Lưu thay đổi' : 'Lưu vào kho'}</Button>

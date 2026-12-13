@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import { parseContentUrl } from '../src/content/url'
 import { db } from '../src/db/database'
-import { createArchiveItem, createCategory, deleteCategoryKeepItems, DuplicateCategoryError, DuplicateContentError, setFavorite, updateArchiveItem } from '../src/data/archive-service'
+import { createArchiveItem, createCategory, deleteArchiveItems, deleteCategoryKeepItems, DuplicateCategoryError, DuplicateContentError, moveItemsToCategory, setFavorite, setItemsFavorite, updateArchiveItem } from '../src/data/archive-service'
 
 const videoUrl = 'https://youtu.be/abcdefghijk'
 const source = parseContentUrl(videoUrl)!
@@ -61,6 +61,22 @@ describe('archive database operations', () => {
     const updated = (await db.items.get(id))!
     expect(updated.favorite).toBe(true)
     expect(updated.updatedAt).toBeGreaterThanOrEqual(before)
+  })
+
+  it('moves, favorites, and deletes multiple items in bulk', async () => {
+    const categoryId = await createCategory('Gia đình')
+    const firstId = await createArchiveItem(videoItem())
+    const other = parseContentUrl('https://youtu.be/zyxwvutsrqp')!
+    const secondId = await createArchiveItem({ ...videoItem(), title: 'Video khác', url: other.url, normalizedUrl: other.normalizedUrl, providerId: other.providerId, thumbnailUrl: other.thumbnailUrl })
+
+    await moveItemsToCategory([firstId, secondId, firstId], categoryId)
+    await setItemsFavorite([firstId, secondId], true)
+    expect((await db.items.get(firstId))?.categoryId).toBe(categoryId)
+    expect((await db.items.get(firstId))?.favorite).toBe(true)
+    expect((await db.items.get(secondId))?.favorite).toBe(true)
+
+    await deleteArchiveItems([firstId, secondId])
+    expect(await db.items.count()).toBe(0)
   })
 })
 

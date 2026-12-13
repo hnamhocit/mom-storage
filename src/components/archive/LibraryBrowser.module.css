@@ -1,0 +1,256 @@
+.browser {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 0 40px;
+}
+
+.header {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.favoriteHeader { justify-content: flex-end; }
+
+.titleBlock {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.titleBlock h1 {
+  color: var(--color-text-primary);
+  font-family: 'Geist Variable', sans-serif;
+  font-size: 26px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.itemCount,
+.loadMore > p {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.itemCount {
+  margin-top: 2px;
+}
+
+.addButton {
+  min-height: 46px;
+  flex: 0 0 auto;
+}
+
+.emptyFavorites {
+  padding: 20px 0;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.emptyDesktopAdd {
+  margin-top: 14px;
+}
+
+.searchControls {
+  max-width: 780px;
+}
+
+.search {
+  min-width: 0;
+  flex: 1;
+}
+
+.filterTrigger {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+
+.filterBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  padding-inline: 3px;
+  place-items: center;
+  color: var(--color-surface);
+  border-radius: 999px;
+  background: var(--color-primary);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.filterPopover {
+  width: min(330px, calc(100vw - 32px));
+  padding: 16px;
+}
+
+.filterFields {
+  min-width: 0;
+}
+
+.filterDrawer,
+.moveDrawer {
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+}
+
+.filterDrawerBody,
+.moveDrawerBody {
+  padding: 12px 20px max(24px, env(safe-area-inset-bottom));
+}
+
+.toolbar {
+  min-height: 50px;
+  margin: 12px 0 4px;
+}
+
+.selectionControls {
+  min-width: 0;
+}
+
+.selectedLabel {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.viewMode {
+  flex: 0 0 auto;
+}
+
+.viewLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.list {
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.loadMore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0;
+}
+
+.loadMore button {
+  min-height: 44px;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.emptyState h3 {
+  color: var(--color-text-primary);
+  font-family: 'Geist Variable', sans-serif;
+  font-size: 19px;
+}
+
+.emptyState p {
+  max-width: 430px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+
+@media (min-width: 1320px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .browser {
+    padding: 17px 0 30px;
+  }
+
+  .header {
+    min-height: 48px;
+    margin-bottom: 14px;
+  }
+
+  .titleBlock h1 {
+    font-size: 22px;
+  }
+
+  .addButton { display: none; }
+  .emptyDesktopAdd { display: none; }
+
+  .toolbar {
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .selectionControls {
+    flex: 1 1 100%;
+    gap: 4px;
+  }
+
+  .selectedLabel {
+    padding-inline: 4px;
+  }
+
+  .grid {
+    gap: 14px 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .header {
+    gap: 6px;
+  }
+
+  .titleBlock {
+    gap: 5px;
+  }
+
+  .titleBlock h1 {
+    font-size: 20px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

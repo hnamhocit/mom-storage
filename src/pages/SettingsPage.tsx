@@ -109,9 +109,9 @@ export function SettingsPage({ preferences, onMessage }: SettingsPageProps) {
         <Text className={styles.sectionText}>Tạo một tệp JSON để lưu ở ứng dụng Tệp, máy tính hoặc ổ đĩa riêng của gia đình.</Text>
         <Paper className={styles.backupPanel}>
           <div><strong>Bản sao lưu gần nhất</strong><span>{formatDate(preferences?.lastExportAt)}</span></div>
-          <Group gap="sm">
-            <Button leftSection={<IconDownload size={18} />} onClick={() => void exportData()} loading={busy}>Xuất dữ liệu</Button>
-            <Button variant="light" color="forest" leftSection={<IconFileImport size={18} />} onClick={() => fileInput.current?.click()} disabled={busy}>Nhập bản sao lưu</Button>
+          <Group gap="sm" className={styles.backupActions}>
+            <Button variant="filled" color="forest" className={styles.exportButton} leftSection={<IconDownload size={18} />} onClick={() => void exportData()} loading={busy}>Xuất dữ liệu</Button>
+            <Button variant="light" color="forest" className={styles.importButton} leftSection={<IconFileImport size={18} />} onClick={() => fileInput.current?.click()} disabled={busy}>Nhập bản sao lưu</Button>
           </Group>
           <input ref={fileInput} type="file" accept="application/json,.json" className={styles.fileInput} aria-label="Chọn tệp sao lưu JSON" onChange={(event) => void importData(event.currentTarget.files?.[0])} />
         </Paper>

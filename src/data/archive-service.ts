@@ -65,6 +65,32 @@ export async function setFavorite(id: number, favorite: boolean): Promise<void> 
   await db.items.update(id, { favorite, updatedAt: Date.now() })
 }
 
+export async function moveItemsToCategory(ids: number[], categoryId: number | null): Promise<void> {
+  const uniqueIds = [...new Set(ids)]
+  if (!uniqueIds.length) return
+  const updatedAt = Date.now()
+  await db.transaction('rw', db.items, async () => {
+    await db.items.bulkUpdate(uniqueIds.map((key) => ({ key, changes: { categoryId, updatedAt } })))
+  })
+}
+
+export async function setItemsFavorite(ids: number[], favorite: boolean): Promise<void> {
+  const uniqueIds = [...new Set(ids)]
+  if (!uniqueIds.length) return
+  const updatedAt = Date.now()
+  await db.transaction('rw', db.items, async () => {
+    await db.items.bulkUpdate(uniqueIds.map((key) => ({ key, changes: { favorite, updatedAt } })))
+  })
+}
+
+export async function deleteArchiveItems(ids: number[]): Promise<void> {
+  const uniqueIds = [...new Set(ids)]
+  if (!uniqueIds.length) return
+  await db.transaction('rw', db.items, async () => {
+    await db.items.bulkDelete(uniqueIds)
+  })
+}
+
 export async function createCategory(name: string): Promise<number> {
   const normalizedName = normalizeCategoryName(name)
   if (!normalizedName) throw new Error('Nhập tên danh mục trước nhé.')
@@ -111,9 +137,10 @@ export function getContentTypeLabel(type: ContentType): string {
   return 'Ghi chú'
 }
 
-export function sortArchiveItems(items: ArchiveItem[], sort: 'newest' | 'oldest' | 'title'): ArchiveItem[] {
+export function sortArchiveItems(items: ArchiveItem[], sort: 'newest' | 'oldest' | 'modified' | 'title'): ArchiveItem[] {
   return [...items].sort((a, b) => {
     if (sort === 'title') return a.title.localeCompare(b.title, 'vi', { sensitivity: 'base' })
+    if (sort === 'modified') return b.updatedAt - a.updatedAt
     return sort === 'oldest' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt
   })
 }

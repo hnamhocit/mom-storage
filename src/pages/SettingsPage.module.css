@@ -70,6 +70,22 @@
   font-size: 14px;
 }
 
+.backupActions button {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+.backupActions .importButton {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-secondary);
+}
+
+.backupActions button:disabled {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-secondary);
+  opacity: 0.78;
+}
+
 .fileInput {
   display: none;
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ActionIcon, Button, Group, Menu, Modal, Stack, Text, TextInput, Title } from '@mantine/core'
+import { ActionIcon, Affix, Button, Group, Menu, Modal, Stack, Text, TextInput, Title } from '@mantine/core'
 import { modals } from '@mantine/modals'
 import { IconBook2, IconChevronRight, IconDotsVertical, IconEdit, IconPlus, IconTrash } from '@tabler/icons-react'
 import type { ArchiveCategory, ArchiveItem } from '../db/types'
@@ -19,18 +19,25 @@ export function CategoriesPage({ categories, items, onBrowse, onMessage }: Categ
   const [name, setName] = useState('')
   const [error, setError] = useState('')
 
+  const openCreate = () => {
+    setEditing(null)
+    setName('')
+    setError('')
+    setOpened(true)
+  }
+
   const saveCategory = async () => {
     try {
       if (editing?.id) {
         await renameCategory(editing.id, name)
-        onMessage('Đã đổi tên danh mục.')
+        onMessage('Đã đổi tên bộ sưu tập.')
       } else {
         await createCategory(name)
-        onMessage('Đã tạo danh mục.')
+        onMessage('Đã tạo bộ sưu tập.')
       }
       setOpened(false)
     } catch (saveError) {
-      setError(saveError instanceof DuplicateCategoryError ? 'Danh mục này đã có rồi.' : saveError instanceof Error ? saveError.message : 'Chưa lưu được danh mục.')
+      setError(saveError instanceof DuplicateCategoryError ? 'Bộ sưu tập này đã có rồi.' : saveError instanceof Error ? saveError.message : 'Chưa lưu được bộ sưu tập.')
     }
   }
 
@@ -40,13 +47,13 @@ export function CategoriesPage({ categories, items, onBrowse, onMessage }: Categ
       ? `Xóa danh mục “${category.name}”? ${count} mục bên trong sẽ vẫn được giữ lại, chỉ bỏ liên kết danh mục.`
       : `Xóa danh mục “${category.name}”?`
     modals.openConfirmModal({
-      title: 'Xóa danh mục này?',
+      title: 'Xóa bộ sưu tập này?',
       children: <Text>{message}</Text>,
-      labels: { confirm: 'Xóa danh mục', cancel: 'Giữ lại' },
+      labels: { confirm: 'Xóa bộ sưu tập', cancel: 'Giữ lại' },
       confirmProps: { color: 'red' },
       onConfirm: () => {
         if (!category.id) return
-        void deleteCategoryKeepItems(category.id).then(() => onMessage('Đã xóa danh mục. Nội dung vẫn còn trong kho.')).catch(() => onMessage('Chưa xóa được danh mục. Hãy thử lại.'))
+        void deleteCategoryKeepItems(category.id).then(() => onMessage('Đã xóa bộ sưu tập. Nội dung vẫn còn trong kho.')).catch(() => onMessage('Chưa xóa được bộ sưu tập. Hãy thử lại.'))
       },
     })
   }
@@ -56,8 +63,8 @@ export function CategoriesPage({ categories, items, onBrowse, onMessage }: Categ
   return (
     <div className={styles.page}>
       <div className={styles.heading}>
-        <Title order={1}>Danh mục</Title>
-        <Button leftSection={<IconPlus size={18} />} onClick={() => { setEditing(null); setName(''); setError(''); setOpened(true) }}>Tạo danh mục</Button>
+        <Title order={1}>Bộ sưu tập</Title>
+        <Button className={styles.desktopCreate} leftSection={<IconPlus size={18} />} onClick={openCreate}>Tạo bộ sưu tập</Button>
       </div>
       {ordered.length ? <Stack gap="sm">
         {ordered.map((category) => {
@@ -73,7 +80,7 @@ export function CategoriesPage({ categories, items, onBrowse, onMessage }: Categ
                 <Menu.Target><ActionIcon aria-label={`Thao tác với danh mục ${category.name}`} variant="subtle"><IconDotsVertical size={19} /></ActionIcon></Menu.Target>
                 <Menu.Dropdown>
                   <Menu.Item leftSection={<IconEdit size={17} />} onClick={() => { setEditing(category); setName(category.name); setError(''); setOpened(true) }}>Đổi tên</Menu.Item>
-                  <Menu.Item color="red" leftSection={<IconTrash size={17} />} onClick={() => void deleteCategory(category)}>Xóa danh mục</Menu.Item>
+                  <Menu.Item color="red" leftSection={<IconTrash size={17} />} onClick={() => void deleteCategory(category)}>Xóa bộ sưu tập</Menu.Item>
                 </Menu.Dropdown>
               </Menu>
             </div>
@@ -81,14 +88,20 @@ export function CategoriesPage({ categories, items, onBrowse, onMessage }: Categ
         })}
       </Stack> : <div className={styles.emptyState}>
         <span><IconBook2 size={24} /></span>
-        <Title order={3}>Chưa có danh mục</Title>
-        <Text>Danh mục mẹ tạo sẽ xuất hiện ở đây.</Text>
+        <Title order={3}>Chưa có bộ sưu tập</Title>
+        <Text>Bộ sưu tập mẹ tạo sẽ xuất hiện ở đây.</Text>
       </div>}
 
-      <Modal opened={opened} onClose={() => setOpened(false)} title={editing ? 'Đổi tên danh mục' : 'Tạo danh mục'} size="sm">
+      <Affix className={styles.mobileFab} position={{ bottom: 76, right: 20 }}>
+        <ActionIcon size={56} radius="xl" variant="filled" color="forest" aria-label="Tạo bộ sưu tập" onClick={openCreate}>
+          <IconPlus size={24} stroke={2} />
+        </ActionIcon>
+      </Affix>
+
+      <Modal opened={opened} onClose={() => setOpened(false)} title={editing ? 'Đổi tên bộ sưu tập' : 'Tạo bộ sưu tập'} size="sm">
         <Stack gap="md">
-          <TextInput label="Tên danh mục" placeholder="Ví dụ: Món ăn mẹ thích" value={name} onChange={(event) => setName(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void saveCategory() }} error={error || undefined} autoFocus />
-          <Group justify="flex-end"><Button variant="subtle" color="forest" onClick={() => setOpened(false)}>Hủy</Button><Button onClick={() => void saveCategory()}>{editing ? 'Lưu tên mới' : 'Tạo danh mục'}</Button></Group>
+          <TextInput label="Tên bộ sưu tập" placeholder="Ví dụ: Món ăn mẹ thích" value={name} onChange={(event) => setName(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void saveCategory() }} error={error || undefined} autoFocus />
+          <Group justify="flex-end"><Button variant="subtle" color="forest" onClick={() => setOpened(false)}>Hủy</Button><Button onClick={() => void saveCategory()}>{editing ? 'Lưu tên mới' : 'Tạo bộ sưu tập'}</Button></Group>
         </Stack>
       </Modal>
     </div>

@@ -4,6 +4,10 @@
 
 @media (max-width: 720px) {
   .root:global([data-position='bottom-center']) {
+    right: calc(72px + env(safe-area-inset-right));
+    left: max(var(--mantine-spacing-md), env(safe-area-inset-left));
+    width: auto;
+    transform: none !important;
     bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }

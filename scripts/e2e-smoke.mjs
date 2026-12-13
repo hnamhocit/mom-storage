@@ -56,17 +56,23 @@ try {
     await page.getByRole('textbox', { name: 'Liên kết' }).fill(url)
     if (url.includes('youtu.be')) await page.getByText('Bài hát mẹ thích').waitFor()
     if (categoryName) {
-      const categorySelect = page.getByRole('combobox', { name: 'Danh mục' })
+      const categorySelect = page.getByRole('combobox', { name: 'Bộ sưu tập' })
       await categorySelect.click()
       await page.getByRole('option', { name: categoryName }).click()
     }
     await page.getByRole('button', { name: 'Lưu vào kho' }).click()
   }
   const visibleNavigationCount = async () => page.getByRole('navigation', { name: 'Điều hướng chính' }).evaluateAll((nodes) => nodes.filter((node) => getComputedStyle(node).display !== 'none').length)
+  const navButton = (label) => page.locator('nav[aria-label="Điều hướng chính"]:visible').last().getByRole('button', { name: label, exact: true })
 
   await page.goto(baseUrl, { waitUntil: 'networkidle' })
-  await page.getByRole('heading', { name: 'Thư viện', level: 1 }).waitFor()
-  assert.equal(await page.getByRole('button', { name: 'Thêm nội dung' }).count(), 1, 'Library should have one add action')
+  await page.getByRole('textbox', { name: 'Tìm trong thư viện' }).waitFor()
+  assert.equal(await page.getByRole('heading', { name: 'Thư viện', level: 1 }).count(), 0, 'Library home should not repeat the navigation heading')
+  const visibleAddActionCount = async () => page.getByRole('button', { name: 'Thêm nội dung' }).evaluateAll((nodes) => nodes.filter((node) => {
+    const rect = node.getBoundingClientRect()
+    return rect.width > 0 && rect.height > 0 && getComputedStyle(node).visibility !== 'hidden'
+  }).length)
+  assert.equal(await visibleAddActionCount(), 1, 'Library should have exactly one visible add action')
   assert.equal(await visibleNavigationCount(), 1, 'Only one navigation pattern should be visible')
   await screenshot('01-library-desktop-empty')
 
@@ -81,41 +87,50 @@ try {
     await page.waitForTimeout(80)
     await assertNoHorizontalOverflow(width)
     assert.equal(await visibleNavigationCount(), 1, `${width}px view should show exactly one navigation pattern`)
+    assert.equal(await visibleAddActionCount(), 1, `${width}px library should have exactly one visible add action`)
     await screenshot(`library-empty-${width}`)
   }
 
   await page.setViewportSize({ width: 1440, height: 960 })
-  for (const [label, heading] of [['Danh mục', 'Danh mục'], ['Yêu thích', 'Yêu thích'], ['Cài đặt', 'Cài đặt']]) {
+  for (const [label, heading] of [['Bộ sưu tập', 'Bộ sưu tập'], ['Yêu thích', 'Yêu thích'], ['Cài đặt', 'Cài đặt']]) {
     await page.getByRole('button', { name: label }).click()
-    await page.getByRole('heading', { name: heading, level: 1 }).waitFor()
+    if (label === 'Yêu thích') {
+      assert.equal(await page.getByRole('heading', { name: heading, level: 1 }).count(), 0, 'Favorites should not repeat the active navigation label')
+    } else {
+      await page.getByRole('heading', { name: heading, level: 1 }).waitFor()
+    }
     await assertNoHorizontalOverflow(1440)
     await screenshot(`page-${label.toLowerCase().replaceAll(' ', '-')}-desktop`)
   }
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 844 })
-    for (const [label, heading] of [['Danh mục', 'Danh mục'], ['Yêu thích', 'Yêu thích'], ['Cài đặt', 'Cài đặt']]) {
+    for (const [label, heading] of [['Bộ sưu tập', 'Bộ sưu tập'], ['Yêu thích', 'Yêu thích'], ['Cài đặt', 'Cài đặt']]) {
       await page.getByRole('button', { name: label }).click()
-      await page.getByRole('heading', { name: heading, level: 1 }).waitFor()
+      if (label === 'Yêu thích') {
+        assert.equal(await page.getByRole('heading', { name: heading, level: 1 }).count(), 0, 'Favorites should not repeat the active navigation label')
+      } else {
+        await page.getByRole('heading', { name: heading, level: 1 }).waitFor()
+      }
       await assertNoHorizontalOverflow(width)
       assert.equal(await visibleNavigationCount(), 1, `${width}px ${heading} view should show one navigation pattern`)
     }
   }
 
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.getByRole('button', { name: 'Danh mục' }).click()
-  await page.getByRole('heading', { name: 'Chưa có danh mục' }).waitFor()
-  assert.equal(await page.getByRole('button', { name: 'Tạo danh mục' }).count(), 1, 'Category empty state must not repeat the create action')
+  await navButton('Bộ sưu tập').click()
+  await page.getByRole('heading', { name: 'Chưa có bộ sưu tập' }).waitFor()
+  assert.equal(await page.getByRole('button', { name: 'Tạo bộ sưu tập' }).count(), 1, 'Collection empty state must not repeat the create action')
   await screenshot('categories-empty-mobile')
-  await page.getByRole('button', { name: 'Tạo danh mục' }).click()
-  await page.getByRole('textbox', { name: 'Tên danh mục' }).fill('Gia đình')
-  await page.getByRole('dialog').getByRole('button', { name: 'Tạo danh mục' }).click()
+  await page.getByRole('button', { name: 'Tạo bộ sưu tập' }).click()
+  await page.getByRole('textbox', { name: 'Tên bộ sưu tập' }).fill('Gia đình')
+  await page.getByRole('dialog').getByRole('button', { name: 'Tạo bộ sưu tập' }).click()
   await page.getByText('Gia đình').waitFor()
 
-  await page.getByRole('button', { name: 'Thư viện' }).click()
+  await navButton('Thư viện').click()
   await saveLink('https://youtu.be/dQw4w9WgXcQ', 'Gia đình')
   await page.getByRole('button', { name: 'Mở Bài hát mẹ thích' }).waitFor()
-  assert.equal(await page.locator('.mantine-Card-root img').count(), 1, 'YouTube card should show its generated thumbnail')
+  assert.equal(await page.getByTestId('library-item-thumbnail').locator('img').count(), 1, 'YouTube row should show its generated thumbnail')
   await screenshot('youtube-card-mobile')
 
   await page.getByRole('button', { name: 'Mở Bài hát mẹ thích' }).click()
@@ -124,7 +139,7 @@ try {
   await screenshot('video-view-mobile')
   await page.getByRole('button', { name: 'Quay lại' }).click()
 
-  await page.getByRole('button', { name: /Thêm lựa chọn cho Bài hát mẹ thích/ }).click()
+  await page.getByRole('button', { name: 'Tùy chọn Bài hát mẹ thích' }).click()
   await page.getByRole('menuitem', { name: 'Sửa nội dung' }).click()
   await page.getByRole('textbox', { name: 'Tên nội dung' }).fill('Bài hát mẹ và con')
   await page.getByRole('button', { name: 'Lưu thay đổi' }).click()
@@ -214,8 +229,8 @@ try {
   await screenshot('note-editor-mobile')
   await page.getByRole('button', { name: 'Quay lại thư viện' }).click()
   await page.getByRole('button', { name: 'Mở Bữa cơm sum vầy' }).waitFor()
-  const noteCard = page.locator('.mantine-Card-root').filter({ hasText: 'Bữa cơm sum vầy' })
-  assert.equal(await noteCard.locator('.thumbnail').count(), 0, 'Notes should show text instead of a blank image area')
+  const noteCard = page.getByTestId(/library-item-/).filter({ hasText: 'Bữa cơm sum vầy' }).first()
+  assert.equal(await noteCard.getByTestId('library-item-thumbnail').locator('img').count(), 0, 'Notes should not request a media thumbnail')
   await noteCard.getByText('Bài hát mẹ thích').waitFor()
   assert.equal(await noteCard.getByText(/::archive-card/).count(), 0, 'Note preview should show readable text instead of Markdown directives')
   await screenshot('note-card-mobile')
@@ -250,41 +265,46 @@ try {
   await page.locator('.ProseMirror').waitFor({ state: 'visible' })
   await page.getByRole('button', { name: 'Quay lại thư viện' }).click()
 
-  const youtubeCard = page.locator('.mantine-Card-root').filter({ hasText: 'Bài hát mẹ và con' })
-  await youtubeCard.getByRole('button', { name: 'Thêm vào yêu thích' }).click()
+  await page.getByRole('button', { name: 'Tùy chọn Bài hát mẹ và con' }).click()
+  await page.getByRole('menuitem', { name: 'Thêm vào yêu thích' }).click()
   await page.getByText('Đã thêm vào yêu thích.').waitFor()
   assert.equal(await page.locator('.mantine-Notifications-root[data-position="top-right"]').boundingBox().then((box) => box?.height), 0, 'Inactive notification roots must not block interactions')
   assert.equal(await page.locator('.mantine-Notification-closeButton').count(), 1, 'A visible notification should have exactly one close control')
+  const notificationBox = await page.locator('.mantine-Notification-root').last().boundingBox()
+  const addFabBox = await page.getByRole('button', { name: 'Thêm nội dung' }).boundingBox()
+  assert.ok(notificationBox && addFabBox, 'Success notification and add FAB should be visible on the library')
+  assert.ok(notificationBox.x + notificationBox.width <= addFabBox.x || notificationBox.y + notificationBox.height <= addFabBox.y || notificationBox.x >= addFabBox.x + addFabBox.width, 'Notifications should not cover the add FAB')
   await screenshot('notification-mobile')
 
-  await page.getByRole('button', { name: 'Yêu thích', exact: true }).click()
-  await page.getByRole('heading', { name: 'Yêu thích', level: 1 }).waitFor()
+  await navButton('Yêu thích').click()
+  await page.waitForURL('**/favorites')
   await page.getByRole('button', { name: 'Mở Bài hát mẹ và con' }).waitFor()
-  await page.getByRole('button', { name: 'Thư viện' }).click()
+  await navButton('Thư viện').click()
   await page.getByRole('textbox', { name: 'Tìm trong thư viện' }).fill('Bữa cơm')
   await page.getByRole('button', { name: 'Mở Bữa cơm sum vầy' }).waitFor()
   assert.equal(await page.getByRole('button', { name: 'Mở Bài hát mẹ và con' }).count(), 0, 'Search should filter saved content')
   await page.getByRole('textbox', { name: 'Tìm trong thư viện' }).fill('')
 
-  await page.getByRole('button', { name: 'Danh mục' }).click()
+  await navButton('Bộ sưu tập').click()
   await page.getByRole('button', { name: /Gia đình 1 nội dung/ }).click()
   await page.getByRole('heading', { name: 'Gia đình', level: 1 }).waitFor()
   await page.getByRole('button', { name: 'Mở Bài hát mẹ và con' }).waitFor()
   await screenshot('category-filter-mobile')
 
-  await page.getByRole('button', { name: 'Thư viện' }).click()
-  await page.getByRole('button', { name: 'Mở bộ lọc và sắp xếp' }).click()
+  await navButton('Thư viện').click()
+  await page.getByRole('button', { name: 'Xem tất cả' }).last().click()
+  await page.getByRole('button', { name: /Mở bộ lọc/ }).click()
   await page.getByRole('combobox', { name: 'Sắp xếp nội dung' }).waitFor()
   await page.keyboard.press('Escape')
-  await page.getByRole('button', { name: 'Danh mục' }).click()
-  await page.getByRole('button', { name: 'Thư viện' }).click()
-  await page.getByRole('button', { name: /Thêm lựa chọn cho example.org/ }).click()
+  await navButton('Bộ sưu tập').click()
+  await navButton('Thư viện').click()
+  await page.getByRole('button', { name: 'Tùy chọn example.org' }).click()
   await page.getByRole('menuitem', { name: 'Xóa khỏi kho' }).click()
   await page.getByRole('dialog', { name: 'Xóa nội dung này?' }).waitFor()
   await page.getByRole('dialog').getByRole('button', { name: 'Xóa' }).click()
   await page.getByRole('button', { name: 'Mở example.org' }).waitFor({ state: 'detached' })
 
-  await page.getByRole('button', { name: 'Cài đặt' }).click()
+  await navButton('Cài đặt').click()
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Xuất dữ liệu' }).click()
   const download = await downloadPromise
@@ -296,7 +316,7 @@ try {
   await page.getByRole('dialog', { name: 'Thay dữ liệu hiện có?' }).waitFor()
   await page.getByRole('dialog').getByRole('button', { name: 'Khôi phục dữ liệu' }).click()
   await page.getByText(/Đã khôi phục/).waitFor()
-  await page.getByRole('button', { name: 'Thư viện' }).click()
+  await navButton('Thư viện').click()
   await page.getByRole('button', { name: 'Mở Bữa cơm sum vầy' }).waitFor()
   await page.reload({ waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Mở Bữa cơm sum vầy' }).waitFor()
@@ -314,7 +334,7 @@ try {
 
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto(baseUrl, { waitUntil: 'networkidle' })
-  await page.getByRole('heading', { name: 'Thư viện', level: 1 }).waitFor()
+  await page.getByRole('textbox', { name: 'Tìm trong thư viện' }).waitFor()
   await assertNoHorizontalOverflow(1440)
   await screenshot('library-filled-desktop')
 

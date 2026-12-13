@@ -11,6 +11,7 @@ export function notify(message: string, kind: NoticeKind = 'success') {
       ? { title: 'Thông tin', color: colors.primary, icon: <IconInfoCircle size={18} /> }
       : { title: 'Đã xong', color: colors.success, icon: <IconCircleCheck size={18} /> }
 
+  notifications.clean()
   notifications.show({
     id: 'app-feedback',
     ...config,

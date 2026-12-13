@@ -70,6 +70,20 @@
   display: none;
 }
 
+.mobileFab {
+  z-index: 20;
+  right: max(16px, env(safe-area-inset-right)) !important;
+  bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+}
+
+.mobileFab :global(.mantine-ActionIcon-root) {
+  width: 56px;
+  height: 56px;
+  color: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-menu);
+}
+
 .loading {
   display: flex;
   min-height: min(60vh, 460px);
@@ -129,6 +143,10 @@
     padding: 0 16px calc(96px + env(safe-area-inset-bottom));
   }
 
+  .fabContent {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+
   .noteMainContent {
     padding: 0;
   }
@@ -144,7 +162,9 @@
     bottom: 0;
     left: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 76px 100px 76px 72px;
+    justify-content: center;
+    gap: 4px;
     padding: 5px 8px max(7px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--color-border);
     background: var(--color-surface);
@@ -152,24 +172,57 @@
 
   .bottomNav button {
     display: flex;
-    min-width: 0;
+    min-width: 44px;
     min-height: 48px;
-    flex-direction: column;
+    width: 100%;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
+    padding: 0 2px;
     color: var(--color-text-secondary);
     border: 0;
     border-radius: var(--radius-sm);
     background: transparent;
     font: inherit;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease;
   }
+
+  .bottomNav button svg { flex: 0 0 auto; }
 
   .bottomNav button.bottomActive {
     color: var(--color-primary);
     background: var(--color-surface-secondary);
     font-weight: 600;
   }
+
+  .bottomNav button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobileFab {
+    display: block;
+  }
+}
+
+@media (max-width: 359px) {
+  .bottomNav {
+    grid-template-columns: 72px 92px 68px 66px;
+    gap: 3px;
+    padding-inline: 4px;
+  }
+
+  .bottomNav button { font-size: 9.5px; }
+}
+
+@media (min-width: 721px) {
+  .mobileFab { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottomNav button { transition: none; }
 }
