@@ -1,0 +1,44 @@
+.prompt {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  max-width: min(520px, calc(100vw - 32px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.prompt p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.prompt > div {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+@media (max-width: 720px) {
+  .prompt {
+    right: 12px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    left: 12px;
+    max-width: none;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prompt > div {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+

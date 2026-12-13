@@ -1,0 +1,159 @@
+.modalContent {
+  max-width: 560px;
+}
+
+.modalBody {
+  padding-top: 4px;
+  padding-bottom: 24px;
+}
+
+.sheet {
+  max-height: min(82dvh, 720px);
+}
+
+.sheetHeader {
+  padding-top: 15px;
+}
+
+.sheetBody {
+  max-height: calc(82dvh - 72px);
+  overflow-y: auto;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+
+.form {
+  padding-inline: 2px;
+}
+
+.urlInput input {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  min-height: 82px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.previewThumbnail {
+  display: grid;
+  min-height: 82px;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-primary);
+  background: var(--color-surface-secondary);
+}
+
+.previewThumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 82px;
+  object-fit: cover;
+}
+
+.previewThumbnail > :global(.mantine-Skeleton-root) {
+  width: 100%;
+  height: 100%;
+}
+
+.providerFallback {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.previewCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 13px;
+}
+
+.providerLine {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.providerLine > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.providerLine svg {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+}
+
+.providerLine .author {
+  color: var(--color-text-secondary);
+}
+
+.previewCopy > strong {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.previewSkeleton {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  padding-block: 3px;
+}
+
+.renameButton {
+  min-height: 30px;
+  margin: -3px 0 0 -9px;
+  padding-inline: 9px;
+  font-size: 13px;
+}
+
+.errorText {
+  color: var(--color-danger);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.saveButton {
+  min-height: 50px;
+}
+
+@media (max-width: 480px) {
+  .preview {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .previewThumbnail,
+  .previewThumbnail img {
+    min-height: 74px;
+  }
+
+  .previewCopy {
+    padding-inline: 11px;
+  }
+}

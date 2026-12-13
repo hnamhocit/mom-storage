@@ -1,0 +1,9 @@
+.root:global([data-position='bottom-center']) {
+  bottom: calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 720px) {
+  .root:global([data-position='bottom-center']) {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

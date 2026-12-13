@@ -1,0 +1,210 @@
+.editorShell {
+  min-width: 0;
+  width: 100%;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.toolbar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+  background: var(--color-background);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.toolbar::-webkit-scrollbar,
+.editorRoot::-webkit-scrollbar,
+.sheetBody::-webkit-scrollbar { display: none; }
+
+.toolbar > button,
+.toolbar :global(.mantine-ActionIcon-root) {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 25px;
+  flex: 0 0 auto;
+  margin-inline: 4px;
+  background: var(--color-border);
+}
+
+.headingLevel {
+  margin-left: 1px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.selectionToolbar {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.selectionToolbar :global(.mantine-ActionIcon-root) { min-width: 44px; min-height: 44px; }
+
+.editorRoot {
+  min-width: 0;
+  min-height: 180px;
+  padding: 12px 0 40px;
+  overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+
+.editorRoot :global(.milkdown) {
+  --crepe-color-background: var(--color-background);
+  --crepe-color-on-background: var(--color-text-primary);
+  --crepe-color-surface: var(--color-surface-secondary);
+  --crepe-color-surface-low: var(--color-background);
+  --crepe-color-on-surface: var(--color-text-primary);
+  --crepe-color-on-surface-variant: var(--color-text-secondary);
+  --crepe-color-outline: var(--color-border);
+  --crepe-color-primary: var(--color-primary);
+  --crepe-color-secondary: var(--color-surface-secondary);
+  --crepe-color-on-secondary: var(--color-text-primary);
+  --crepe-color-inverse: var(--color-text-primary);
+  --crepe-color-on-inverse: var(--color-surface);
+  --crepe-color-inline-code: var(--color-accent);
+  --crepe-color-error: var(--color-danger);
+  --crepe-color-hover: var(--color-surface-secondary);
+  --crepe-color-selected: var(--color-surface-secondary);
+  --crepe-color-inline-area: var(--color-background);
+  --crepe-base-font-size: 17px;
+  --crepe-font-title: 'Geist Variable', sans-serif;
+  --crepe-font-default: 'Be Vietnam Pro', sans-serif;
+  width: 100%;
+  color: var(--color-text-primary);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 17px;
+}
+
+.editorRoot :global(.milkdown .editor) {
+  min-height: 180px;
+  padding: 0;
+  line-height: 1.8;
+  caret-color: var(--color-primary);
+}
+
+.editorRoot :global(.milkdown .ProseMirror) {
+  min-height: 45vh;
+  padding: 0;
+  outline: none;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.editorRoot :global(.milkdown .ProseMirror:focus-visible) { outline: none; }
+.editorRoot :global(.milkdown .ProseMirror > * + *) { margin-top: 0.85em; }
+.editorRoot :global(.milkdown .ProseMirror p) { margin: 0; }
+.editorRoot :global(.milkdown .ProseMirror h1),
+.editorRoot :global(.milkdown .ProseMirror h2),
+.editorRoot :global(.milkdown .ProseMirror h3) {
+  color: var(--color-text-primary);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.editorRoot :global(.milkdown .ProseMirror h1) { font-size: 1.7em; }
+.editorRoot :global(.milkdown .ProseMirror h2) { font-size: 1.45em; }
+.editorRoot :global(.milkdown .ProseMirror h3) { font-size: 1.2em; }
+.editorRoot :global(.milkdown .ProseMirror blockquote) {
+  margin-inline: 0;
+  padding: 5px 0 5px 16px;
+  color: var(--color-text-secondary);
+  border-left: 3px solid var(--color-accent);
+}
+.editorRoot :global(.milkdown .ProseMirror ul),
+.editorRoot :global(.milkdown .ProseMirror ol) { padding-left: 25px; }
+.editorRoot :global(.milkdown .ProseMirror a) { color: var(--color-primary); text-underline-offset: 3px; }
+.editorRoot :global(.milkdown .ProseMirror img) { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.editorRoot :global(.milkdown .ProseMirror table) { width: 100%; border-collapse: collapse; }
+.editorRoot :global(.milkdown .ProseMirror th),
+.editorRoot :global(.milkdown .ProseMirror td) { min-width: 90px; padding: 7px 9px; border: 1px solid var(--color-border); text-align: left; }
+.editorRoot :global(.milkdown .ProseMirror th) { background: var(--color-surface-secondary); }
+.editorRoot :global(.milkdown .ProseMirror hr) { border: 0; border-top: 1px solid var(--color-border); }
+.editorRoot :global(.milkdown .ProseMirror code) { padding: 2px 5px; border-radius: var(--radius-xs); background: var(--color-surface-secondary); font-size: .9em; }
+.editorRoot :global(.milkdown .ProseMirror .task-list-item) { list-style: none; }
+.editorRoot :global(.milkdown .ProseMirror input[type='checkbox']) { width: 18px; height: 18px; margin-inline: 0 8px; accent-color: var(--color-primary); }
+
+.popover {
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.panelContent { min-width: 0; }
+.urlText { overflow-wrap: anywhere; }
+.pastePreview {
+  display: grid;
+  gap: 5px;
+  padding: 11px 0;
+  color: var(--color-text-secondary);
+}
+.pastePreview strong { color: var(--color-text-primary); font-weight: 600; }
+.pastePreview small { font-size: 13px; }
+
+.sheet { padding-bottom: env(safe-area-inset-bottom); border-radius: 20px 20px 0 0; }
+.sheetBody { max-height: min(76dvh, 680px); overflow-y: auto; padding: 14px 20px max(24px, env(safe-area-inset-bottom)); scrollbar-width: none; }
+.sheetBody input { min-height: 46px; font-size: 16px; }
+
+.editorRoot :global(.archiveCardNode) {
+  display: grid;
+  grid-template-columns: minmax(100px, 150px) minmax(0, 1fr);
+  gap: 12px;
+  overflow: hidden;
+  margin-block: 14px;
+  padding: 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.editorRoot :global(.archiveCardNodePreview) {
+  position: relative;
+  align-self: start;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-secondary);
+}
+.editorRoot :global(.archiveCardNodePreview img),
+.editorRoot :global(.archiveCardNodePreview iframe) { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.editorRoot :global(.archiveCardNodePreviewFallback) { display: grid; place-items: center; color: var(--color-primary); font-size: 13px; }
+.editorRoot :global(.archiveCardNodeBody) { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.editorRoot :global(.archiveCardNodeProvider),
+.editorRoot :global(.archiveCardNodeAuthor) { color: var(--color-text-secondary); font-size: 12px; }
+.editorRoot :global(.archiveCardNodeBody strong) { overflow-wrap: anywhere; color: var(--color-text-primary); font-size: 15px; line-height: 1.5; }
+.editorRoot :global(.archiveCardNodeControls) { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 7px; }
+.editorRoot :global(.archiveCardNodeControls button),
+.editorRoot :global(.archiveCardNodeControls a) { display: inline-flex; min-height: 44px; align-items: center; padding: 6px 10px; color: var(--color-primary); border: 0; border-radius: var(--radius-sm); background: var(--color-surface-secondary); font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; }
+.editorRoot :global(.archiveCardNodeSelected) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.editorRoot :global(.archiveCardNode .archiveCardNodePlayer) { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; }
+
+@media (max-width: 520px) {
+  .editorRoot { padding-top: 10px; }
+  .editorRoot :global(.archiveCardNode) { grid-template-columns: 108px minmax(0, 1fr); gap: 9px; padding: 9px; }
+  .toolbarDivider { margin-inline: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorRoot *, .toolbar * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

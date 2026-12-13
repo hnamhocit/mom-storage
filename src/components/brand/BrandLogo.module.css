@@ -1,0 +1,50 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-primary);
+}
+
+.stacked {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compact {
+  gap: 8px;
+}
+
+.mark {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.stacked .mark {
+  width: 76px;
+  height: 76px;
+}
+
+.compact .mark {
+  width: 36px;
+  height: 36px;
+}
+
+.name {
+  font-family: "Geist Variable", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.stacked .name {
+  font-size: 23px;
+}
+
+.compact .name {
+  font-size: 18px;
+}
+

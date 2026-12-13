@@ -1,0 +1,87 @@
+.page {
+  width: 100%;
+  min-height: 100svh;
+  padding: max(12px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  background: var(--color-background);
+}
+
+.header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: grid;
+  width: 100%;
+  max-width: 820px;
+  min-height: 48px;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  margin: 0 auto 28px;
+  background: var(--color-background);
+}
+
+.header > button { min-width: 44px; min-height: 44px; }
+.saveStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.document {
+  width: min(100%, 800px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.titleField { margin: 0; }
+
+.titleField .titleInput {
+  min-height: auto;
+  height: auto !important;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+  color: var(--color-text-primary);
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(32px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  resize: none;
+  field-sizing: content;
+}
+
+.titleInput::placeholder { color: color-mix(in srgb, var(--color-text-primary) 55%, transparent); opacity: 1; }
+.modified { margin-top: 8px; color: var(--color-text-secondary); font-size: 13px; }
+.readTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(32px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.editorSlot,
+.readingContent { margin-top: 22px; }
+.editorHidden { display: none; }
+
+.categorySheet { padding-bottom: env(safe-area-inset-bottom); border-radius: 20px 20px 0 0; }
+.categoryBody { padding: 12px 20px max(24px, env(safe-area-inset-bottom)); }
+.categoryBody input { min-height: 48px; font-size: 16px; }
+
+@media (max-width: 720px) {
+  .page { padding-inline: 20px; }
+  .header { margin-bottom: 24px; }
+  .editorSlot,
+  .readingContent { margin-top: 18px; }
+}
+
+@media (max-width: 360px) {
+  .page { padding-inline: 15px; }
+}

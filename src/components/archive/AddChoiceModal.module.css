@@ -1,0 +1,52 @@
+.prompt {
+  margin: -5px 0 14px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.choices {
+  padding-bottom: 5px;
+}
+
+.choice {
+  width: 100%;
+  padding-inline: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.choiceLabel {
+  min-width: 0;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+}
+
+.choiceCopy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.choice strong {
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.choice small {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.sheet {
+  max-height: min(70dvh, 520px);
+}
+
+.sheetBody {
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}

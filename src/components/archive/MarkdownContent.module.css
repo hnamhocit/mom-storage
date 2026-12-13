@@ -1,0 +1,50 @@
+.markdownContent {
+  max-width: 760px;
+  color: var(--color-text-primary);
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.markdownContent h1,
+.markdownContent h2,
+.markdownContent h3,
+.markdownContent h4 {
+  color: var(--color-text-primary);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.markdownContent h1 { margin: 28px 0 12px; font-size: 28px; }
+.markdownContent h2 { margin: 26px 0 10px; font-size: 24px; }
+.markdownContent h3 { margin: 22px 0 8px; font-size: 20px; }
+.markdownContent h4 { margin: 20px 0 6px; font-size: 18px; }
+.markdownContent p { margin: 12px 0; }
+.markdownContent ul,
+.markdownContent ol { padding-left: 24px; }
+.markdownContent li { margin: 5px 0; }
+.markdownContent blockquote {
+  margin: 18px 0;
+  padding: 8px 0 8px 18px;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text-secondary);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 19px;
+}
+.markdownContent a { color: var(--color-primary); text-underline-offset: 3px; }
+.markdownContent code {
+  padding: 2px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-secondary);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.markdownContent pre {
+  overflow: auto;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-secondary);
+}
+.markdownContent pre code { padding: 0; background: none; }
+.markdownContent input[type='checkbox'] { width: 18px; height: 18px; margin-right: 8px; accent-color: var(--color-primary); }
